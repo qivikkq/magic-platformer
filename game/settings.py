@@ -60,3 +60,7 @@ SHOOT_COOLDOWN = 500  # Задержка между выстрелами в ми
 # Грибы
 MUSHROOM_SIZE = (24, 24)
 MUSHROOM_COLOR = (80, 220, 200)
+
+# HUD
+HUD_FONT_SIZE = 24
+HUD_MARGIN = 20
