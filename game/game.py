@@ -11,6 +11,8 @@ from game.camera import Camera
 from game.ui.rules_popup import RulesPopup
 from game.ui.result_popup import ResultPopup
 
+from game.ui.hud import HUD
+
 class Game:
     """Главный класс: окно, игровой цикл, смена состояний."""
 
@@ -32,6 +34,7 @@ class Game:
         self.level.load(BASE_DIR / "levels" / "level1.txt")
 
         self.stats = Stats()
+        self.hud = HUD()
 
         # Загрузка игрока в точке Р
         self.player = Player(*self.level.player_start)
@@ -76,6 +79,11 @@ class Game:
     def update(self):
         if self.state == GameState.PLAYING:
             self.player.update(self.level.platforms)
+            collected = pygame.sprite.spritecollide(
+                self.player, self.level.mushrooms, True
+            )
+            for _ in collected:
+                self.stats.add_mushroom()
             self.level.enemies.update(self.level.platforms)
 
             # Обновление снарядов
@@ -118,6 +126,9 @@ class Game:
             for platform in self.level.platforms:
                 self.screen.blit(platform.image, self.camera.apply(platform))
 
+            for mushroom in self.level.mushrooms:
+                self.screen.blit(mushroom.image, self.camera.apply(mushroom))
+
             for enemy in self.level.enemies:
                 self.screen.blit(enemy.image, self.camera.apply(enemy))
 
@@ -125,6 +136,7 @@ class Game:
                 self.screen.blit(projectile.image, self.camera.apply(projectile))
 
             self.screen.blit(self.player.image, self.camera.apply(self.player))
+            self.hud.draw(self.screen, self.stats, self.level.total_enemies)
 
         text = self.font.render(self.state.name, True, WHITE)
         self.screen.blit(text, (20, 20))

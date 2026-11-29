@@ -56,3 +56,11 @@ STRONG_ENEMY_HP = 2
 # Скорость снаряда
 PROJECTILE_SPEED = 10
 SHOOT_COOLDOWN = 500  # Задержка между выстрелами в миллисекундах
+
+# Грибы
+MUSHROOM_SIZE = (24, 24)
+MUSHROOM_COLOR = (80, 220, 200)
+
+# HUD
+HUD_FONT_SIZE = 24
+HUD_MARGIN = 20

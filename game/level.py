@@ -6,15 +6,18 @@ from game.settings import TILE_SIZE, ENEMY_SIZE
 from game.tiles import Platform
 from game.enemy import Enemy, StrongEnemy
 
+from game.collectibles import Mushroom
+from game.settings import TILE_SIZE, ENEMY_SIZE, MUSHROOM_SIZE
 
 class Level:
     """Загрузка карты и создание объектов уровня."""
 
-    ALLOWED_SYMBOLS = {"#", ".", "P", "E", "S"}
+    ALLOWED_SYMBOLS = {"#", ".", "P", "E", "S", "M"}
 
     def __init__(self):
         self.platforms = pygame.sprite.Group()
         self.enemies = pygame.sprite.Group()
+        self.mushrooms = pygame.sprite.Group()
         self.player_start = None
         self.total_enemies = 0
         self.width = 0
@@ -67,6 +70,7 @@ class Level:
 
         self.platforms.empty()
         self.enemies.empty()
+        self.mushrooms.empty()
 
         for row, line in enumerate(rows):
             for column, symbol in enumerate(line):
@@ -83,6 +87,11 @@ class Level:
                 elif symbol == "S":
                     enemy_y = y + TILE_SIZE - ENEMY_SIZE[1]
                     self.enemies.add(StrongEnemy(x, enemy_y))
+
+                elif symbol == "M":
+                    mushroom_x = x + (TILE_SIZE - MUSHROOM_SIZE[0]) // 2
+                    mushroom_y = y + (TILE_SIZE - MUSHROOM_SIZE[1]) // 2
+                    self.mushrooms.add(Mushroom(mushroom_x, mushroom_y))
 
         self.total_enemies = len(self.enemies)
 
