@@ -16,6 +16,7 @@ class Level:
         self.platforms = pygame.sprite.Group()
         self.enemies = pygame.sprite.Group()
         self.player_start = None
+        self.total_enemies = 0
         self.width = 0
         self.height = 0
 
@@ -82,6 +83,8 @@ class Level:
                 elif symbol == "S":
                     enemy_y = y + TILE_SIZE - ENEMY_SIZE[1]
                     self.enemies.add(StrongEnemy(x, enemy_y))
+
+        self.total_enemies = len(self.enemies)
 
         column, row = player_positions[0]
         self.player_start = (

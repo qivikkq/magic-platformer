@@ -2,6 +2,7 @@ import sys
 
 import pygame
 
+from game.stats import Stats
 from game.settings import WIDTH, HEIGHT, FPS, TITLE, BACKGROUND, WHITE, BASE_DIR, TILE_SIZE, SHOOT_COOLDOWN
 from game.states import GameState
 from game.player import Player
@@ -29,6 +30,8 @@ class Game:
         self.level = Level()
         self.level.load(BASE_DIR / "levels" / "level1.txt")
 
+        self.stats = Stats()
+
         # Загрузка игрока в точке Р
         self.player = Player(*self.level.player_start)
 
@@ -46,6 +49,7 @@ class Game:
 
             elif (self.state == GameState.RULES and self.rules_popup.handle_event(event)):
                 self.state = GameState.PLAYING
+                self.stats.start_timer()
 
             # ВРЕМЕННО: цифры 1-3 переключают состояния для проверки.
             # Удалим, когда появятся настоящие кнопки.
@@ -79,7 +83,7 @@ class Game:
 
             for projectile, enemies_hit in hits.items():
                 if enemies_hit[0].take_hit():
-                    pass  # Позже здесь будет self.stats.add_kill()
+                    self.stats.add_kill()
 
             # Затем проверяем столкновения с платформами
             pygame.sprite.groupcollide(
@@ -91,6 +95,10 @@ class Game:
                 self.player.respawn()
 
             self.camera.update(self.player)
+
+            if self.stats.all_enemies_dead(self.level.total_enemies):
+                self.stats.stop_timer()
+                self.state = GameState.RESULT
 
 
     def draw(self):
