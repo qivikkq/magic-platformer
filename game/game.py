@@ -4,7 +4,7 @@ import pygame
 
 from game.stats import Stats
 from game.settings import (WIDTH, HEIGHT, FPS,
-                           TITLE, BACKGROUND, WHITE,
+                           TITLE, WHITE,
                            BASE_DIR, TILE_SIZE, SHOOT_COOLDOWN,
                            DAMAGE_COOLDOWN, FALL_LIMIT)
 from game.states import GameState
@@ -73,13 +73,7 @@ class Game:
             # ВРЕМЕННО: цифры 1-3 переключают состояния для проверки.
             # Удалим, когда появятся настоящие кнопки.
             elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_1:
-                    self.state = GameState.RULES
-                elif event.key == pygame.K_2:
-                    self.state = GameState.PLAYING
-                elif event.key == pygame.K_3:
-                    self.state = GameState.RESULT
-                elif event.key == pygame.K_SPACE and self.state == GameState.PLAYING:
+                if event.key == pygame.K_SPACE and self.state == GameState.PLAYING:
                     current_time = pygame.time.get_ticks()
 
                     if current_time - self.last_shot_time >= SHOOT_COOLDOWN:
