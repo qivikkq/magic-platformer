@@ -24,6 +24,10 @@ UI_SHADOW_COLOR = (10, 10, 20)
 
 # Пути к шрифтам
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Ресурсы
+ASSETS_DIR = BASE_DIR / "assets"
+
 FONT_DIR = BASE_DIR / "assets" / "fonts"
 
 TITLE_FONT_PATH = FONT_DIR / "PressStart2P-Regular.ttf"
