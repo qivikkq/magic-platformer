@@ -10,4 +10,4 @@ class Mushroom(pygame.sprite.Sprite):
         super().__init__()
         self.image = pygame.Surface(MUSHROOM_SIZE)
         self.image.fill(MUSHROOM_COLOR)
-        self.rect = self.image.get_rect(topleft=(x,
+        self.rect = self.image.get_rect(topleft=(x, y))
