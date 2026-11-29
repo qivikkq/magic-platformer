@@ -1,5 +1,5 @@
 import time
-
+from game.settings import PLAYER_MAX_LIVES
 
 class Stats:
     """Статистика прохождения уровня."""
@@ -7,6 +7,7 @@ class Stats:
     def __init__(self):
         self.kills = 0
         self.mushrooms = 0
+        self.lives = PLAYER_MAX_LIVES
         self._start_time = None
         self._elapsed = 0
 
@@ -28,6 +29,17 @@ class Stats:
     def add_mushroom(self):
         """Добавляет один собранный гриб."""
         self.mushrooms += 1
+        self.restore_life()
+
+    def lose_life(self):
+        """Уменьшает количество жизней на одну."""
+        if self.lives > 0:
+            self.lives -= 1
+
+    def restore_life(self):
+        """Восстанавливает одну жизнь, но не больше максимума."""
+        if self.lives < PLAYER_MAX_LIVES:
+            self.lives += 1
 
     def all_enemies_dead(self, total):
         """Проверяет, уничтожены ли все враги."""

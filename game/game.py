@@ -3,7 +3,10 @@ import sys
 import pygame
 
 from game.stats import Stats
-from game.settings import WIDTH, HEIGHT, FPS, TITLE, BACKGROUND, WHITE, BASE_DIR, TILE_SIZE, SHOOT_COOLDOWN
+from game.settings import (WIDTH, HEIGHT, FPS,
+                           TITLE, BACKGROUND, WHITE,
+                           BASE_DIR, TILE_SIZE, SHOOT_COOLDOWN,
+                           DAMAGE_COOLDOWN, FALL_LIMIT)
 from game.states import GameState
 from game.player import Player
 from game.level import Level
@@ -41,6 +44,7 @@ class Game:
 
         self.projectiles = pygame.sprite.Group()
         self.last_shot_time = 0
+        self.last_damage_time = None
 
         # Создаём камеру
         self.camera = Camera(self.level.width * TILE_SIZE, self.level.height * TILE_SIZE)
@@ -78,7 +82,20 @@ class Game:
 
     def update(self):
         if self.state == GameState.PLAYING:
+            self.player.update_blinking()
             self.player.update(self.level.platforms)
+            if self.player.rect.top > FALL_LIMIT:
+                self.stats.lose_life()
+                self.player.start_blinking()
+                self.last_damage_time = pygame.time.get_ticks()
+                self.player.respawn()
+
+            if self.stats.lives <= 0:
+                self.stats.stop_timer()
+                self.result_popup = ResultPopup(self.stats, victory=False)
+                self.state = GameState.RESULT
+                return
+
             collected = pygame.sprite.spritecollide(
                 self.player, self.level.mushrooms, True
             )
@@ -104,14 +121,31 @@ class Game:
             )
 
             # Столкновение игрока с врагами
+            current_time = pygame.time.get_ticks()
+
             if pygame.sprite.spritecollide(self.player, self.level.enemies, False):
-                self.player.respawn()
+                if (
+                    self.last_damage_time is None or current_time - self.last_damage_time >= DAMAGE_COOLDOWN
+                ):
+                    self.stats.lose_life()
+                    self.player.start_blinking()
+                    self.last_damage_time = current_time
+
+                    if self.stats.lives <= 0:
+                        self.stats.stop_timer()
+                        self.result_popup = ResultPopup(self.stats, victory=False)
+                        self.state = GameState.RESULT
+                        return
 
             self.camera.update(self.player)
 
-            if self.stats.all_enemies_dead(self.level.total_enemies):
+            if (
+                    self.stats.all_enemies_dead(self.level.total_enemies)
+                    and self.level.portal is not None
+                    and pygame.sprite.collide_rect(self.player, self.level.portal)
+            ):
                 self.stats.stop_timer()
-                self.result_popup = ResultPopup(self.stats)
+                self.result_popup = ResultPopup(self.stats, victory=True)
                 self.state = GameState.RESULT
 
 
@@ -132,10 +166,19 @@ class Game:
             for enemy in self.level.enemies:
                 self.screen.blit(enemy.image, self.camera.apply(enemy))
 
+            if self.level.portal is not None and self.stats.all_enemies_dead(
+                    self.level.total_enemies
+            ):
+                self.screen.blit(
+                    self.level.portal.image,
+                    self.camera.apply(self.level.portal)
+                    )
+
             for projectile in self.projectiles:
                 self.screen.blit(projectile.image, self.camera.apply(projectile))
 
-            self.screen.blit(self.player.image, self.camera.apply(self.player))
+            if self.player.visible:
+                self.screen.blit(self.player.image, self.camera.apply(self.player))
             self.hud.draw(self.screen, self.stats, self.level.total_enemies)
 
         text = self.font.render(self.state.name, True, WHITE)

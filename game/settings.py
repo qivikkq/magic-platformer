@@ -35,6 +35,7 @@ TEXT_FONT_SIZE = 28
 BUTTON_FONT_SIZE = 22
 
 # Игрок
+PLAYER_MAX_LIVES = 3
 PLAYER_SIZE = (30, 50)
 PLAYER_COLOR = (180, 120, 255)
 PLAYER_SPEED = 5
@@ -61,6 +62,14 @@ SHOOT_COOLDOWN = 500  # Задержка между выстрелами в ми
 MUSHROOM_SIZE = (24, 24)
 MUSHROOM_COLOR = (80, 220, 200)
 
+# Портал
+PORTAL_SIZE = (40, 60)
+PORTAL_COLOR = (150, 70, 220)
+
 # HUD
 HUD_FONT_SIZE = 24
 HUD_MARGIN = 20
+
+#Задержка между потерями жизней в миллисекундах
+DAMAGE_COOLDOWN = 1000
+BLINK_INTERVAL = 100
