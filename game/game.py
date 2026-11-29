@@ -3,7 +3,10 @@ import sys
 import pygame
 
 from game.stats import Stats
-from game.settings import WIDTH, HEIGHT, FPS, TITLE, BACKGROUND, WHITE, BASE_DIR, TILE_SIZE, SHOOT_COOLDOWN
+from game.settings import (WIDTH, HEIGHT, FPS,
+                           TITLE, BACKGROUND, WHITE,
+                           BASE_DIR, TILE_SIZE, SHOOT_COOLDOWN,
+                           DAMAGE_COOLDOWN, FALL_LIMIT)
 from game.states import GameState
 from game.player import Player
 from game.level import Level
@@ -41,6 +44,7 @@ class Game:
 
         self.projectiles = pygame.sprite.Group()
         self.last_shot_time = 0
+        self.last_damage_time = None
 
         # Создаём камеру
         self.camera = Camera(self.level.width * TILE_SIZE, self.level.height * TILE_SIZE)
@@ -79,6 +83,16 @@ class Game:
     def update(self):
         if self.state == GameState.PLAYING:
             self.player.update(self.level.platforms)
+            if self.player.rect.top > FALL_LIMIT:
+                self.stats.lose_life()
+                self.player.respawn()
+
+            if self.stats.lives <= 0:
+                self.stats.stop_timer()
+                self.result_popup = ResultPopup(self.stats, victory=False)
+                self.state = GameState.RESULT
+                return
+
             collected = pygame.sprite.spritecollide(
                 self.player, self.level.mushrooms, True
             )
@@ -104,8 +118,14 @@ class Game:
             )
 
             # Столкновение игрока с врагами
+            current_time = pygame.time.get_ticks()
+
             if pygame.sprite.spritecollide(self.player, self.level.enemies, False):
-                self.player.respawn()
+                if (
+                    self.last_damage_time is None or current_time - self.last_damage_time >= DAMAGE_COOLDOWN
+                ):
+                    self.stats.lose_life()
+                    self.last_damage_time = current_time
 
             self.camera.update(self.player)
 

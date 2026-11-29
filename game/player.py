@@ -77,5 +77,3 @@ class Player(pygame.sprite.Sprite):
     def update(self, platforms):
         self.handle_input()
         self.move_and_collide(platforms)
-        if self.rect.top > FALL_LIMIT:
-            self.respawn()

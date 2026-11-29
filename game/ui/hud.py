@@ -14,6 +14,7 @@ class HUD:
 
     def draw(self, screen, stats, total_enemies):
         lines = [
+            f"Жизни: {stats.lives}/3",
             f"Грибы: {stats.mushrooms}",
             f"Враги: {stats.kills}/{total_enemies}",
         ]
