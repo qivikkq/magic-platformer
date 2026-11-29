@@ -9,6 +9,7 @@ from game.player import Player
 from game.level import Level
 from game.camera import Camera
 from game.ui.rules_popup import RulesPopup
+from game.ui.result_popup import ResultPopup
 
 class Game:
     """Главный класс: окно, игровой цикл, смена состояний."""
@@ -50,6 +51,10 @@ class Game:
             elif (self.state == GameState.RULES and self.rules_popup.handle_event(event)):
                 self.state = GameState.PLAYING
                 self.stats.start_timer()
+
+            elif self.state == GameState.RESULT and self.result_popup.handle_event(event):
+                pygame.quit()
+                sys.exit()
 
             # ВРЕМЕННО: цифры 1-3 переключают состояния для проверки.
             # Удалим, когда появятся настоящие кнопки.
@@ -98,6 +103,7 @@ class Game:
 
             if self.stats.all_enemies_dead(self.level.total_enemies):
                 self.stats.stop_timer()
+                self.result_popup = ResultPopup(self.stats)
                 self.state = GameState.RESULT
 
 
@@ -106,6 +112,8 @@ class Game:
 
         if self.state == GameState.RULES:
             self.rules_popup.draw(self.screen)
+        elif self.state == GameState.RESULT:
+            self.result_popup.draw(self.screen)
         elif self.state == GameState.PLAYING:
             for platform in self.level.platforms:
                 self.screen.blit(platform.image, self.camera.apply(platform))
