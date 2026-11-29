@@ -33,7 +33,7 @@ class Popup:
         self.rect.center = (WIDTH // 2, HEIGHT // 2)
 
         # Создаём кнопку
-        button_rect = pygame.Rect(0, 0, 220, 60)
+        button_rect = pygame.Rect(0, 0, 240, 80)
         button_rect.center = (
             self.rect.centerx,
             self.rect.bottom - 55
