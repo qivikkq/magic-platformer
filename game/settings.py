@@ -49,7 +49,7 @@ MAX_FALL_SPEED = 16
 FALL_LIMIT = HEIGHT + 200   # ниже этой линии героиня возрождается
 
 # Враги
-ENEMY_SIZE = (30, 30)
+ENEMY_SIZE = (40, 40)
 ENEMY_COLOR = (220, 60, 90)
 ENEMY_SPEED = 2
 ENEMY_HP = 1
@@ -63,7 +63,7 @@ PROJECTILE_SPEED = 10
 SHOOT_COOLDOWN = 500  # Задержка между выстрелами в миллисекундах
 
 # Грибы
-MUSHROOM_SIZE = (24, 24)
+MUSHROOM_SIZE = (32, 32)
 MUSHROOM_COLOR = (80, 220, 200)
 
 # Портал
