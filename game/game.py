@@ -24,6 +24,13 @@ class Game:
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption(TITLE)
 
+        # Загрузка фонового изображения
+        background_path = BASE_DIR / "assets" / "images" / "background.png"
+        self.background = pygame.image.load(str(background_path)).convert()
+        self.background = pygame.transform.scale(
+            self.background, (WIDTH, HEIGHT)
+        )
+
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 48)
 
@@ -150,7 +157,7 @@ class Game:
 
 
     def draw(self):
-        self.screen.fill(BACKGROUND)
+        self.screen.blit(self.background, (0, 0))
 
         if self.state == GameState.RULES:
             self.rules_popup.draw(self.screen)
