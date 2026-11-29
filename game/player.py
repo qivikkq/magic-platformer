@@ -7,14 +7,17 @@ from game.settings import (
 )
 from game.projectile import Projectile
 
+from game.utils import load_image
+
 
 class Player(pygame.sprite.Sprite):
     """Героиня: движение, гравитация, прыжок, столкновения с платформами."""
 
     def __init__(self, x, y):
         super().__init__()
-        self.image = pygame.Surface(PLAYER_SIZE)
-        self.image.fill(PLAYER_COLOR)
+        self.image_right = load_image("images/player/idle.png", PLAYER_SIZE, PLAYER_COLOR)
+        self.image_left = pygame.transform.flip(self.image_right, True, False)
+        self.image = self.image_right
         self.rect = self.image.get_rect(topleft=(x, y))
         self.start_pos = (x, y)
         self.vel_x = 0
@@ -68,9 +71,11 @@ class Player(pygame.sprite.Sprite):
         if keys[pygame.K_LEFT] or keys[pygame.K_a]:
             self.vel_x = -PLAYER_SPEED
             self.facing = "left"
+            self.image = self.image_left
         if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
             self.vel_x = PLAYER_SPEED
             self.facing = "right"
+            self.image = self.image_right
         if (keys[pygame.K_UP] or keys[pygame.K_w]) and self.on_ground:
             self.jump()
 
