@@ -76,6 +76,11 @@ class Game:
     def update(self):
         if self.state == GameState.PLAYING:
             self.player.update(self.level.platforms)
+            collected = pygame.sprite.spritecollide(
+                self.player, self.level.mushrooms, True
+            )
+            for _ in collected:
+                self.stats.add_mushroom()
             self.level.enemies.update(self.level.platforms)
 
             # Обновление снарядов
@@ -117,6 +122,9 @@ class Game:
         elif self.state == GameState.PLAYING:
             for platform in self.level.platforms:
                 self.screen.blit(platform.image, self.camera.apply(platform))
+
+            for mushroom in self.level.mushrooms:
+                self.screen.blit(mushroom.image, self.camera.apply(mushroom))
 
             for enemy in self.level.enemies:
                 self.screen.blit(enemy.image, self.camera.apply(enemy))
