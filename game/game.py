@@ -87,6 +87,7 @@ class Game:
             if self.player.rect.top > FALL_LIMIT:
                 self.stats.lose_life()
                 self.player.start_blinking()
+                self.last_damage_time = pygame.time.get_ticks()
                 self.player.respawn()
 
             if self.stats.lives <= 0:

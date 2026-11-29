@@ -73,9 +73,9 @@ class Level:
         self.platforms.empty()
         self.enemies.empty()
         self.mushrooms.empty()
+        self.portal = None
 
-        portal_x = None
-        portal_y = None
+        portal_positions = []
 
         for row, line in enumerate(rows):
             for column, symbol in enumerate(line):
@@ -99,12 +99,16 @@ class Level:
                     self.mushrooms.add(Mushroom(mushroom_x, mushroom_y))
 
                 elif symbol == "F":
-                    portal_x = x
-                    portal_y = y
-        if portal_x is not None:
-            self.portal = Portal(portal_x, portal_y)
+                    portal_positions.append((x, y))
+
+        if len(portal_positions) != 1:
+            raise ValueError("На карте должен быть ровно один портал F")
+        portal_x, portal_y = portal_positions[0]
+        self.portal = Portal(portal_x, portal_y + TILE_SIZE)
 
         self.total_enemies = len(self.enemies)
+        if self.total_enemies == 0:
+            raise ValueError("На карте должен быть хотя бы один враг")
 
         column, row = player_positions[0]
         self.player_start = (
