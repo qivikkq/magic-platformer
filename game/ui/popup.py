@@ -11,8 +11,7 @@ from game.settings import (
     TITLE_FONT_PATH,
     TEXT_FONT_PATH,
     TITLE_FONT_SIZE,
-    TEXT_FONT_SIZE,
-    BASE_DIR
+    TEXT_FONT_SIZE
 )
 
 
@@ -57,29 +56,13 @@ class Popup:
         pygame.draw.rect(screen, UI_BORDER_COLOR, self.rect, 3)
 
         # Рисуем заголовок
-        if self.title == "Победа!":
-            title_color = (170, 220, 160)
-        else:
-            title_color = (220, 145, 145)
-
         title_surface = self.title_font.render(
-            self.title, True, title_color
+            self.title, True, UI_TEXT_COLOR
         )
         title_rect = title_surface.get_rect(
             center=(self.rect.centerx, self.rect.y + 65)
         )
         screen.blit(title_surface, title_rect)
-
-        # Декоративная линия под заголовком
-        line_y = self.rect.y + 110
-
-        pygame.draw.line(
-            screen,
-            UI_BORDER_COLOR,
-            (self.rect.x + 80, line_y),
-            (self.rect.right - 80, line_y),
-            2
-        )
 
         # Рисуем основной текст
         y = self.rect.y + 145
@@ -92,7 +75,7 @@ class Popup:
                 center=(self.rect.centerx, y)
             )
             screen.blit(text_surface, text_rect)
-            y += 45
+            y += 38
 
         # Обновляем состояние кнопки и рисуем её
         self.button.update(pygame.mouse.get_pos())
