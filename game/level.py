@@ -5,6 +5,7 @@ import pygame
 from game.settings import TILE_SIZE, ENEMY_SIZE
 from game.tiles import Platform
 from game.enemy import Enemy, StrongEnemy
+from game.portal import Portal
 
 from game.collectibles import Mushroom
 from game.settings import TILE_SIZE, ENEMY_SIZE, MUSHROOM_SIZE
@@ -12,12 +13,13 @@ from game.settings import TILE_SIZE, ENEMY_SIZE, MUSHROOM_SIZE
 class Level:
     """Загрузка карты и создание объектов уровня."""
 
-    ALLOWED_SYMBOLS = {"#", ".", "P", "E", "S", "M"}
+    ALLOWED_SYMBOLS = {"#", ".", "P", "E", "S", "M", "F"}
 
     def __init__(self):
         self.platforms = pygame.sprite.Group()
         self.enemies = pygame.sprite.Group()
         self.mushrooms = pygame.sprite.Group()
+        self.portal = None
         self.player_start = None
         self.total_enemies = 0
         self.width = 0
@@ -72,6 +74,9 @@ class Level:
         self.enemies.empty()
         self.mushrooms.empty()
 
+        portal_x = None
+        portal_y = None
+
         for row, line in enumerate(rows):
             for column, symbol in enumerate(line):
                 x = column * TILE_SIZE
@@ -92,6 +97,12 @@ class Level:
                     mushroom_x = x + (TILE_SIZE - MUSHROOM_SIZE[0]) // 2
                     mushroom_y = y + (TILE_SIZE - MUSHROOM_SIZE[1]) // 2
                     self.mushrooms.add(Mushroom(mushroom_x, mushroom_y))
+
+                elif symbol == "F":
+                    portal_x = x
+                    portal_y = y
+        if portal_x is not None:
+            self.portal = Portal(portal_x, portal_y)
 
         self.total_enemies = len(self.enemies)
 

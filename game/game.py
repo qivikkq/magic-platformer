@@ -130,11 +130,21 @@ class Game:
                     self.player.start_blinking()
                     self.last_damage_time = current_time
 
+                    if self.stats.lives <= 0:
+                        self.stats.stop_timer()
+                        self.result_popup = ResultPopup(self.stats, victory=False)
+                        self.state = GameState.RESULT
+                        return
+
             self.camera.update(self.player)
 
-            if self.stats.all_enemies_dead(self.level.total_enemies):
+            if (
+                    self.stats.all_enemies_dead(self.level.total_enemies)
+                    and self.level.portal is not None
+                    and pygame.sprite.collide_rect(self.player, self.level.portal)
+            ):
                 self.stats.stop_timer()
-                self.result_popup = ResultPopup(self.stats)
+                self.result_popup = ResultPopup(self.stats, victory=True)
                 self.state = GameState.RESULT
 
 
@@ -154,6 +164,14 @@ class Game:
 
             for enemy in self.level.enemies:
                 self.screen.blit(enemy.image, self.camera.apply(enemy))
+
+            if self.level.portal is not None and self.stats.all_enemies_dead(
+                    self.level.total_enemies
+            ):
+                self.screen.blit(
+                    self.level.portal.image,
+                    self.camera.apply(self.level.portal)
+                    )
 
             for projectile in self.projectiles:
                 self.screen.blit(projectile.image, self.camera.apply(projectile))

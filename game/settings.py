@@ -62,6 +62,10 @@ SHOOT_COOLDOWN = 500  # Задержка между выстрелами в ми
 MUSHROOM_SIZE = (24, 24)
 MUSHROOM_COLOR = (80, 220, 200)
 
+# Портал
+PORTAL_SIZE = (40, 60)
+PORTAL_COLOR = (150, 70, 220)
+
 # HUD
 HUD_FONT_SIZE = 24
 HUD_MARGIN = 20
