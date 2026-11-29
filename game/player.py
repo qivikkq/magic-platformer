@@ -3,6 +3,7 @@ import pygame
 from game.settings import (
     PLAYER_SIZE, PLAYER_COLOR, PLAYER_SPEED,
     GRAVITY, JUMP_SPEED, MAX_FALL_SPEED, FALL_LIMIT,
+    DAMAGE_COOLDOWN, BLINK_INTERVAL
 )
 from game.projectile import Projectile
 
@@ -20,6 +21,10 @@ class Player(pygame.sprite.Sprite):
         self.vel_y = 0
         self.on_ground = False
         self.facing = "right"   # куда смотрит: "right" или "left"
+        self.is_blinking = False
+        self.blink_start_time = 0
+        self.last_blink_time = 0
+        self.visible = True
 
     def shoot(self):
         """Создаёт магический снаряд в направлении взгляда героя"""
@@ -30,6 +35,31 @@ class Player(pygame.sprite.Sprite):
         y = self.rect.centery
 
         return Projectile(x, y, direction)
+
+    def start_blinking(self):
+        """Запускает мигание героини после получения урона."""
+        current_time = pygame.time.get_ticks()
+
+        self.is_blinking = True
+        self.blink_start_time = current_time
+        self.last_blink_time = current_time
+        self.visible = False
+
+    def update_blinking(self):
+        """Обновляет видимость героини во время мигания."""
+        if not self.is_blinking:
+            return
+
+        current_time = pygame.time.get_ticks()
+
+        if current_time - self.blink_start_time >= DAMAGE_COOLDOWN:
+            self.is_blinking = False
+            self.visible = True
+            return
+
+        if current_time - self.last_blink_time >= BLINK_INTERVAL:
+            self.visible = not self.visible
+            self.last_blink_time = current_time
 
 
     def handle_input(self):

@@ -68,3 +68,4 @@ HUD_MARGIN = 20
 
 #Задержка между потерями жизней в миллисекундах
 DAMAGE_COOLDOWN = 1000
+BLINK_INTERVAL = 100

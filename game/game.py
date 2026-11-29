@@ -82,9 +82,11 @@ class Game:
 
     def update(self):
         if self.state == GameState.PLAYING:
+            self.player.update_blinking()
             self.player.update(self.level.platforms)
             if self.player.rect.top > FALL_LIMIT:
                 self.stats.lose_life()
+                self.player.start_blinking()
                 self.player.respawn()
 
             if self.stats.lives <= 0:
@@ -125,6 +127,7 @@ class Game:
                     self.last_damage_time is None or current_time - self.last_damage_time >= DAMAGE_COOLDOWN
                 ):
                     self.stats.lose_life()
+                    self.player.start_blinking()
                     self.last_damage_time = current_time
 
             self.camera.update(self.player)
@@ -155,7 +158,8 @@ class Game:
             for projectile in self.projectiles:
                 self.screen.blit(projectile.image, self.camera.apply(projectile))
 
-            self.screen.blit(self.player.image, self.camera.apply(self.player))
+            if self.player.visible:
+                self.screen.blit(self.player.image, self.camera.apply(self.player))
             self.hud.draw(self.screen, self.stats, self.level.total_enemies)
 
         text = self.font.render(self.state.name, True, WHITE)
