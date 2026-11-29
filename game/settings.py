@@ -40,7 +40,7 @@ BUTTON_FONT_SIZE = 22
 
 # Игрок
 PLAYER_MAX_LIVES = 3
-PLAYER_SIZE = (30, 50)
+PLAYER_SIZE = (42, 70)
 PLAYER_COLOR = (180, 120, 255)
 PLAYER_SPEED = 5
 GRAVITY = 1
@@ -49,7 +49,7 @@ MAX_FALL_SPEED = 16
 FALL_LIMIT = HEIGHT + 200   # ниже этой линии героиня возрождается
 
 # Враги
-ENEMY_SIZE = (30, 30)
+ENEMY_SIZE = (40, 40)
 ENEMY_COLOR = (220, 60, 90)
 ENEMY_SPEED = 2
 ENEMY_HP = 1
@@ -63,11 +63,11 @@ PROJECTILE_SPEED = 10
 SHOOT_COOLDOWN = 500  # Задержка между выстрелами в миллисекундах
 
 # Грибы
-MUSHROOM_SIZE = (24, 24)
+MUSHROOM_SIZE = (32, 32)
 MUSHROOM_COLOR = (80, 220, 200)
 
 # Портал
-PORTAL_SIZE = (40, 60)
+PORTAL_SIZE = (80, 120)
 PORTAL_COLOR = (150, 70, 220)
 
 # HUD
@@ -77,3 +77,7 @@ HUD_MARGIN = 20
 #Задержка между потерями жизней в миллисекундах
 DAMAGE_COOLDOWN = 1000
 BLINK_INTERVAL = 100
+
+# Платформы
+PLATFORM_TOP_COLOR = (31, 163, 122)     # запасной цвет земли с травой
+PLATFORM_INNER_COLOR = (14, 47, 54)     # запасной цвет грунта

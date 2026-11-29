@@ -83,7 +83,9 @@ class Level:
                 y = row * TILE_SIZE
 
                 if symbol == "#":
-                    self.platforms.add(Platform(x, y))
+                    # трава там, где над клеткой пусто
+                    grass = row > 0 and rows[row - 1][column] != "#"
+                    self.platforms.add(Platform(x, y, grass))
 
                 elif symbol == "E":
                     enemy_y = y + TILE_SIZE - ENEMY_SIZE[1]

@@ -3,14 +3,18 @@ import pygame
 from game.settings import (ENEMY_SIZE, ENEMY_COLOR, ENEMY_SPEED, ENEMY_HP,
                            STRONG_ENEMY_COLOR, STRONG_ENEMY_HP, STRONG_ENEMY_SPEED)
 
+from game.utils import load_image
+
 class Enemy(pygame.sprite.Sprite):
     """Обычный враг: ходит по платформе туда-сюда, гибнет от одного попадания"""
 
-    def __init__(self, x, y, hp=ENEMY_HP, speed=ENEMY_SPEED, color=ENEMY_COLOR):
+    def __init__(self, x, y, hp=ENEMY_HP, speed=ENEMY_SPEED, color=ENEMY_COLOR,
+                 image_path="images/enemies/enemy.png"):
         super().__init__()
 
-        self.image = pygame.Surface(ENEMY_SIZE)
-        self.image.fill(color)
+        self.image_right = load_image(image_path, ENEMY_SIZE, color)
+        self.image_left = pygame.transform.flip(self.image_right, True, False)
+        self.image = self.image_right
 
         self.rect = self.image.get_rect(topleft=(x, y))
 
@@ -48,9 +52,17 @@ class Enemy(pygame.sprite.Sprite):
         else:
             self.rect = next_rect
 
+        self.image = self.image_right if self.direction > 0 else self.image_left
+
 
 class StrongEnemy(Enemy):
     """Сильный враг: быстрее и выдерживает два попадания"""
 
     def __init__(self, x, y):
-        super().__init__(x, y, hp=STRONG_ENEMY_HP, speed=STRONG_ENEMY_SPEED, color=STRONG_ENEMY_COLOR)
+        super().__init__(
+            x, y,
+            hp=STRONG_ENEMY_HP,
+            speed=STRONG_ENEMY_SPEED,
+            color=STRONG_ENEMY_COLOR,
+            image_path="images/enemies/strong_enemy.png",
+        )
