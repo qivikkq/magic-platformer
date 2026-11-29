@@ -77,3 +77,7 @@ HUD_MARGIN = 20
 #Задержка между потерями жизней в миллисекундах
 DAMAGE_COOLDOWN = 1000
 BLINK_INTERVAL = 100
+
+# Платформы
+PLATFORM_TOP_COLOR = (31, 163, 122)     # запасной цвет земли с травой
+PLATFORM_INNER_COLOR = (14, 47, 54)     # запасной цвет грунта
